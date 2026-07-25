@@ -102,12 +102,12 @@ make install-dev
 
 ## 4. Key Results (temporal validation, cut=2020-12)
 
-| Metric    | Baseline | Random Forest | XGBoost | **LightGBM** |
-|-----------|----------|---------------|---------|--------------|
-| ROC-AUC   | 0.500    | 0.938         | 0.934   | **0.936**    |
-| PR-AUC    | 0.063    | 0.564         | 0.561   | **0.591**    |
-| KS        | 0.000    | **0.754**     | 0.718   | 0.728        |
-| Brier     | 0.059    | 0.118         | **0.071** | 0.082      |
+| Metric  | Baseline | Random Forest | XGBoost | **LightGBM** |
+|---------|----------|---------------|---------|--------------|
+| ROC-AUC | 0.500    | 0.938         | 0.934   | **0.936**    |
+| PR-AUC  | 0.063    | 0.564         | 0.561   | **0.591**    |
+| KS      | 0.000    | **0.754**     | 0.718   | 0.728        |
+| Brier   | 0.059    | 0.118         | **0.071** | 0.082      |
 
 **Target rate:** 7.02% | **Best model:** LightGBM | **Suggested threshold:** 0.15 (recall 96%, flag 34%)
 
