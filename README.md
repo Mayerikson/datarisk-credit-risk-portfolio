@@ -117,17 +117,17 @@ make install-dev
 
 ## 5. Business Impact
 
-*(Will be completed in notebook 08)*
-
----
+- **Priorização de cobrança:** threshold 0,15 captura ~96% dos inadimplentes acionando ~34% da base.
+- **Drivers de risco:** histórico de atraso do cliente (hist_inad_rate, hist_atraso_mean) domina o score.
+- **COVID:** pico de inadimplência em fev–mar/2020 (14–16%), com normalização posterior; modelo validado no período pós-pico.
+- **Calibração:** o modelo ordena bem (KS ~0,73); para expected loss, calibração adicional é recomendada.
 
 ## 6. Next Steps
 
-- [ ] Full project setup
-- [ ] Configuration system
-- [ ] Data loading & validation layer
-- [ ] ...
-
+- [ ] Calibração isotônica / Platt scaling
+- [ ] Monitoramento PSI/CSI por safra
+- [ ] Política diferenciada para clientes novos (sem histórico)
+- [ ] (Opcional) API de scoring e tuning com Optuna
 ---
 
 ## License
