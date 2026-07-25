@@ -1,0 +1,63 @@
+# Default configuration for Datarisk Credit Risk project
+
+project:
+  name: "datarisk-credit-risk"
+  version: "0.1.0"
+  random_seed: 42
+
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  models: "models"
+  figures: "reports/figures"
+  logs: "logs"
+
+data:
+  files:
+    cadastral: "base_cadastral.csv"
+    info: "base_info.csv"
+    pagamentos_dev: "base_pagamentos_desenvolvimento.csv"
+    pagamentos_test: "base_pagamentos_teste.csv"
+  separator: ";"
+  encoding: "utf-8"
+  decimal: "."
+
+target:
+  delay_threshold_days: 5
+  name: "inadimplencia"
+
+validation:
+  test_size: 0.2
+  # Prefer time-based split when possible
+  strategy: "time"   # options: time | random
+
+modeling:
+  baseline:
+    strategy: "most_frequent"
+  random_forest:
+    n_estimators: 200
+    max_depth: 8
+    min_samples_leaf: 50
+    n_jobs: -1
+  xgboost:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+  lightgbm:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+
+features:
+  # Will be expanded after EDA
+  categorical_encoding: "target"   # target | onehot | ordinal
+  numerical_scaling: false         # trees don't need it
+  missing_indicator: true
+
+logging:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}"
